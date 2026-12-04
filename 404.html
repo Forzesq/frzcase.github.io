@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Страница не найдена</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background: #080b14;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #6844ff;
+    filter: blur(180px);
+    opacity: .25;
+    top: -200px;
+    left: -100px;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #00d9ff;
+    filter: blur(180px);
+    opacity: .15;
+    bottom: -250px;
+    right: -100px;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px;
+    max-width: 700px;
+}
+
+.error-code {
+    font-size: clamp(120px, 25vw, 240px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -15px;
+    background: linear-gradient(135deg, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 35px rgba(120, 90, 255, .3));
+}
+
+.error-label {
+    display: inline-block;
+    margin: 25px 0;
+    padding: 8px 18px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50px;
+    color: #a78bfa;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 15px;
+}
+
+p {
+    color: #9299aa;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 27px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(135deg, #7956ff, #4d8cff);
+    box-shadow: 0 5px 25px rgba(100, 90, 255, .25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px rgba(100, 90, 255, .4);
+}
+
+.btn-secondary {
+    color: #fff;
+    border: 1px solid #34394a;
+}
+
+.btn-secondary:hover {
+    background: #171c2b;
+    transform: translateY(-4px);
+}
+
+.footer {
+    margin-top: 65px;
+    font-size: 12px;
+    color: #555d70;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: .5;
+    animation: blink 3s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: .15; }
+    to { opacity: .9; }
+}
+
+@media(max-width: 500px) {
+    .error-code {
+        letter-spacing: -8px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="error-code">404</div>
+
+    <div class="error-label">Ошибка 404</div>
+
+    <h1>Упс! Страница потерялась</h1>
+
+    <p>
+        Похоже, страница, которую вы ищете, не существует,
+        была перемещена или временно недоступна.
+    </p>
+
+    <div class="buttons">
+        <a href="/" class="btn btn-primary">← На главную</a>
+        <a href="javascript:history.back()" class="btn btn-secondary">
+            Вернуться назад
+        </a>
+    </div>
+
+    <div class="footer">
+        © 2026 — Все права защищены
+    </div>
+
+</div>
+
+<script>
+for (let i = 0; i < 50; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
